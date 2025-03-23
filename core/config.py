@@ -23,7 +23,7 @@ class Config:
                     if line.startswith('#') or not line.strip():
                         continue
                     key, value = line.strip().split('=', 1)
-                    os.environ[key] = value
+                    os.environ[key.lower()] = value
 
     def get(self, key: str, default: Any = None, cast: type = str) -> Any:
         """

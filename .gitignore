@@ -1,3 +1,4 @@
 .env.ini.local
 .env
 .vscode
+__pycache__
