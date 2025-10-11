@@ -1,37 +1,31 @@
-# cloud-ecs-sdk
+# CloudKit
 
-#### 介绍
-创建各种云ecs，包括主流云厂商阿里云、华为云、腾讯云、AWS等
+> 一站式跨云平台 ECS 实例管理工具  
+> 统一操作阿里云、腾讯云、华为云、AWS、Google Cloud 等主流云厂商的云服务器
 
-#### 软件架构
-软件架构说明
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue)]()
 
+---
 
-#### 安装教程
+## 📌 介绍
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+CloudKit 是一个基于 Python 开发的多云基础设施管理工具，旨在通过**统一的抽象接口**简化在不同云服务商（如阿里云 ECS、腾讯云 CVM、AWS EC2 等）上创建、查询和管理云服务器实例的复杂流程。
 
-#### 使用说明
+无论您是 DevOps 工程师、SRE 还是云架构师，CloudKit 都能帮助您：
+- **避免重复学习**各云平台 SDK
+- **统一配置与脚本**，实现跨云自动化
+- **快速切换或混合使用**多个云厂商
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### ✅ 当前支持的云平台
+- 阿里云（Alibaba Cloud）
+- 腾讯云（Tencent Cloud）
+- 华为云（Huawei Cloud）
+- AWS（Amazon Web Services）
+- Google Cloud Platform（GCP）
 
-#### 参与贡献
+---
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 🏗️ 软件架构
 
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+CloudKit 采用清晰的分层与模块化设计，便于维护与扩展：

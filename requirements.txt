@@ -43,3 +43,4 @@ huaweicloudsdkiam
 tencentcloud-sdk-python-cvm==3.0.1337
 tencentcloud-sdk-python-vpc==3.0.1337
 boto3==1.34.137
+google-cloud-compute==0.31.0

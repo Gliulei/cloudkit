@@ -1,4 +1,5 @@
-.env.ini.local
 .env
 .vscode
 __pycache__
+.venv
+.cloudkit
