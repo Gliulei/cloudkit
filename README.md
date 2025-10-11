@@ -1,9 +1,13 @@
-# � cloudkit —— 一站式跨云平台 ECS 实例管理工具
+# 🌐 CloudKit —— 一站式跨云平台 ECS 实例管理工具
 
-LICENSE
-https://www.python.org
-https://github.com/yourname/cloudkit/actions
-https://sonarcloud.io
+> **统一管理阿里云、腾讯云、华为云、AWS、Google Cloud 的云服务器（ECS/CVM/EC2）**
+>
+> 🚀 告别多云异构操作复杂性，用一个 CLI 工具掌控所有云资源
+
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org)
+[![Build Status](https://img.shields.io/github/actions/workflow/main.yml?label=build)](https://github.com/yourname/cloudkit/actions)
+[![Code Quality](https://img.shields.io/sonar/quality_gate/your-project?server=https%3A%2F%2Fsonarcloud.io)](https://sonarcloud.io)
 
 ---
 
@@ -21,13 +25,15 @@ https://sonarcloud.io
 
 ### ✅ 当前支持的云平台
 
-| 云厂商 | 服务类型 | 支持功能 |
-| ------ |------ |------ |
-| 阿里云 | ECS | 列出、创建、删除实例 |
-| 腾讯云 | CVM | 列出、创建、删除实例 |
-| 华为云 | ECS | 列出、创建、删除实例 |
-| AWS | EC2 | 列出、创建、删除实例 |
-| Google Cloud | Compute Engine | 列出、创建、删除实例 |
+| 云厂商       | 服务类型       | 支持功能                     |
+|--------------|----------------|------------------------------|
+| 阿里云       | ECS            | 列出、创建、删除实例         |
+| 腾讯云       | CVM            | 列出、创建、删除实例         |
+| 华为云       | ECS            | 列出、创建、删除实例         |
+| AWS          | EC2            | 列出、创建、删除实例         |
+| Google Cloud | Compute Engine | 列出、创建、删除实例         |
+
+> 💡 后续计划支持：Azure、OCI、私有云（OpenStack）
 
 ---
 
@@ -35,7 +41,7 @@ https://sonarcloud.io
 
 ### 1. 克隆项目
 
-```
+```bash
 git clone https://github.com/yourname/cloudkit.git
 cd cloudkit
 ```
@@ -105,7 +111,6 @@ cloudkit create-instance \
   --type ecs.n4.small \
   --image centos_8_5_x64 \
   --region cn-hangzhou \
-  --key-pair my-ssh-key
 ```
 
 ---
@@ -187,23 +192,14 @@ uv run pytest
 4. 提交 PR，附上清晰描述与变更说明
 5. 等待 CI 通过与代码审查
 
-我们遵循 https://www.conventionalcommits.org/ 规范提交信息。
+我们遵循 https://www.conventionalcommits.org/ 规范，提交信息建议格式：`<type>(<scope>): <description>`。
 
 ---
 
-## 🙌 致谢
+## 📞 联系我们
 
-感谢以下开源项目与社区的支持：
-
-- https://click.palletsprojects.com/ - CLI 构建框架
-- https://pydantic.dev/ - 数据验证与模型管理
-- https://docs.astral.sh/uv/ - 高性能 Python 包管理器
-- 各大云厂商官方 SDK（阿里云、腾讯云、boto3、google-cloud等）
+- 📧 邮箱：mailto:your-email@example.com
+- 💬 GitHub Discussions：https://github.com/yourname/cloudkit/discussions
+- 🐦 Twitter/X：[@yourhandle]
 
 ---
-
-## 📎 项目链接
-
-- 🐙 GitHub: https://github.com/yourname/cloudkit
-- 📚 文档（即将上线）: https://cloudkit.readthedocs.io
-- 📧 联系方式: mailto:your-email@example.com
