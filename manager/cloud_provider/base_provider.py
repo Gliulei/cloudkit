@@ -19,5 +19,5 @@ class BaseProvider:
         pass
     
     @staticmethod
-    async def available_instance_types(r: AvailableInstanceTypeRequest)-> AvaliableInstanceTypeResponse:
+    async def available_instance_types(r: AvailableInstanceTypeRequest)-> AvaliableZonesInstanceTypeResponse:
         pass

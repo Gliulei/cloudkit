@@ -7,12 +7,12 @@ from manager.cloud_provider.cloud_response import *
 
 
 class Ecs(BaseProvider):
-    
+
     @staticmethod
-    async def create_instance(r: CreateInstanceRequest)-> CreateResponse:
+    async def create_instance(r: CreateInstanceRequest) -> CreateResponse:
         """
         Docs: https://next.api.aliyun.com/api/Ecs/2014-05-26/RunInstances
-        
+
         :param r:
         :return:
         """
