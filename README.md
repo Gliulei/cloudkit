@@ -31,10 +31,19 @@ CloudKit 是一个基于 Python 开发的多云基础设施管理工具，旨在
 ```bash
 pip install cloudkit
 ```
-2. 命令行初初始化
+2. 命令行初始化配置文件
 ```bash
-cloudkit init
+cloudkit config
 ```
+3. 设置默认
+$ cloudkit config default-provider aws
+✅ 默认云厂商已设置为: aws
+
+# 查看
+$ cloudkit config default-provider
+当前默认云厂商: aws
+
+
 3. 创建实例
 ```bash
 cloudkit create-instance --provider aliyun --instance-type ecs.g6.large --image-id ubuntu_20_04_x64_20G_alibase_20210420.vhd --host-name my-instance 
@@ -47,7 +56,7 @@ cloudkit list
 ```bash
 cloudkit delete --provider aliyun --instance-id i-1234567890abcdef0 
 ```
-
+cloudkit config 默认进入交互式配置向导（wizard）  cloudkit config wizard 手动启动向导  cloudkit config list 查看所有配置状态  cloudkit config default-provider 查看当前默认厂商  cloudkit config default-provider aws 设置默认为 aws  cloudkit list-instances 列出实例  cloudkit create-instance 创建实例  cloudkit delete-instance 删除实例  cloudkit version 查看版本
 ## 🏗️ 软件架构
 
 CloudKit 采用清晰的分层与模块化设计，便于维护与扩展：

@@ -22,6 +22,7 @@ from src.models.responses import (
 )
 from src.core import logger, config
 from src.providers import get_provider
+from src.constants import DEFAULT_PROVIDER_ENV_KEY
 
 class InstanceService:
     """
@@ -31,7 +32,7 @@ class InstanceService:
     def __init__(self, provider: str = None):
         self.logger = logger
         self.config = config
-        provider_type = provider or config.get('cloud_provider', 'aliyun')  # 默认使用阿里云
+        provider_type = provider or config.get(DEFAULT_PROVIDER_ENV_KEY, 'aliyun')  # 默认使用阿里云
         self.provider = get_provider(name=provider_type)
     
     async def create_instance(self, request: CreateInstanceRequest) -> CreateResponse:

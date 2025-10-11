@@ -34,7 +34,7 @@ class Compute(BaseProvider):
     def __init__(self, **config):
         super().__        # 可选：将 client 作为实例属性，支持依赖注入（便于 mock 测试）
         self._client = config.get("client")
-        google_credis = credentials.google()
+        google_credis = credentials().google()
         self.project_id = google_credis.get("project_id")
 
     async def create_instance(self, request: CreateInstanceRequest) -> CreateResponse:

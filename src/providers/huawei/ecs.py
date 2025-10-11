@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 # owner: shenyi
 
-from typing import Optional, List
-from abc import ABC
+from typing import Optional
 
 from src.providers.base import BaseProvider
 from src.models.instance import (
@@ -10,6 +9,7 @@ from src.models.instance import (
     DeleteInstanceRequest,
     InstanceTypeRequest,
     AvailableInstanceTypeRequest,
+    QueryInstanceRequest
 )
 from src.models.responses import (
     CreateResponse,
@@ -32,10 +32,10 @@ class Ecs(BaseProvider):
     华为云 ECS 实现类
     """
 
-    def __init__(self, region: Optional[str] = None, **config):
-        super().__init__(region=region, **config)
+    def __init__(self, **config):
+        super().__init__(**config)
         # 可选：将 client 作为实例属性，支持依赖注入（便于 mock 测试）
-        self._client = config.get("client")
+        self._client = config.get("client") or Client.ecs_client()
 
     async def create_instance(self, request: CreateInstanceRequest) -> CreateResponse:
         """

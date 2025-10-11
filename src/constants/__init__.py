@@ -45,3 +45,12 @@ PROVIDER_CREDENTIAL_META: Dict[str, Dict[str, Any]] = {
         "display_name": "凭据文件",
     },
 }
+
+# 👇 新增：默认 provider 的元信息
+DEFAULT_PROVIDER_META = {
+    "key": "DEFAULT_PROVIDER",
+    "display_name": "默认云厂商",
+}
+
+# 默认云厂商环境变量名
+DEFAULT_PROVIDER_ENV_KEY = "CLOUDKIT_DEFAULT_PROVIDER"

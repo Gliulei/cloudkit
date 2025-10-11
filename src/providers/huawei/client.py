@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # owner: shenyi
 
-from core import credentials
-from core import logger
+from src.core import credentials
+from src.core import logger
 
-from huaweicloudsdkcore.auth.credentials import GlobalCredentials, BaseCredentials
+from huaweicloudsdkcore.auth.credentials import GlobalCredentials, BasicCredentials
 from huaweicloudsdkiam.v3.region.iam_region import IamRegion
 from huaweicloudsdkcore.exceptions import exceptions
 from huaweicloudsdkiam.v3 import *
@@ -20,7 +20,7 @@ class Iam:
         @param region_id: 区域ID
         @return: 项目ID
         """
-        huawei_creds = credentials.huawei()
+        huawei_creds = credentials().huawei()
         credentials_obj = GlobalCredentials(
             huawei_creds.get("access_key_id"),
             huawei_creds.get("access_key_secret")
@@ -39,10 +39,6 @@ class Iam:
             return response.projects[0].id
         except exceptions.ClientRequestException as e:
             logger.error(f"Failed to get project ID: {e.error_msg}")
-            print(e.status_code)
-            print(e.request_id)
-            print(e.error_code)
-            print(e.error_msg)
             raise
 
 
@@ -54,9 +50,9 @@ class Client:
         @param region_id: 区域ID
         @return: EcsClient
         """
-        huawei_creds = credentials.huawei()
+        huawei_creds = credentials().huawei()
         project_id = Iam.get_project_id(region_id)
-        credentials_obj = BaseCredentials(
+        credentials_obj = BasicCredentials(
             huawei_creds.get("access_key_id"),
             huawei_creds.get("access_key_secret"),
             project_id
