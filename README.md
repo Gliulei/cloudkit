@@ -26,6 +26,28 @@ CloudKit 是一个基于 Python 开发的多云基础设施管理工具，旨在
 
 ---
 
+### 快速开始
+1. 安装 CloudKit
+```bash
+pip install cloudkit
+```
+2. 命令行初初始化
+```bash
+cloudkit init
+```
+3. 创建实例
+```bash
+cloudkit create-instance --provider aliyun --instance-type ecs.g6.large --image-id ubuntu_20_04_x64_20G_alibase_20210420.vhd --host-name my-instance 
+```
+4. 查询实例
+```bash
+cloudkit list
+```
+5. 删除实例
+```bash
+cloudkit delete --provider aliyun --instance-id i-1234567890abcdef0 
+```
+
 ## 🏗️ 软件架构
 
 CloudKit 采用清晰的分层与模块化设计，便于维护与扩展：

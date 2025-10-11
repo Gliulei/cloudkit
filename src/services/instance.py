@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # owner: shenyi
 
+from tkinter import N
 from typing import Optional, List
 import asyncio
 
@@ -27,10 +28,10 @@ class InstanceService:
     实例服务类，用于管理云服务器实例的创建、删除等操作
     """
     
-    def __init__(self):
+    def __init__(self, provider: str = None):
         self.logger = logger
         self.config = config
-        provider_type = config.get('cloud_provider', 'aliyun')  # 默认使用阿里云
+        provider_type = provider or config.get('cloud_provider', 'aliyun')  # 默认使用阿里云
         self.provider = get_provider(name=provider_type)
     
     async def create_instance(self, request: CreateInstanceRequest) -> CreateResponse:

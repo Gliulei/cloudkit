@@ -2,8 +2,6 @@
 # owner: shenyi
 # src/cli/cli.py
 
-from logging import config
-from venv import logger
 from src.constants import PROVIDER_CREDENTIAL_META, SUPPORTED_PROVIDERS
 from src.utils.env import read_env_file, write_env_file
 from src.utils.mask import mask_secret
@@ -13,8 +11,8 @@ from src.core import setup_app, ApplicationContext
 import importlib.metadata
 from src import __version__
 import os
-import re
-
+from src.services.instance import InstanceService
+from src.models.instance import CreateInstanceRequest, DeleteInstanceRequest
 
 @click.group()
 @click.option(
@@ -41,16 +39,12 @@ def cli(ctx, env_file: Path | None):
 @click.pass_context
 def list_instances(ctx: click.Context, provider: str):
     """列出指定云厂商的所有实例"""
-    from src.services.instance import InstanceService
     app: ApplicationContext = ctx.obj["app"]
     logger = app.logger
-    credentials = app.credentials
 
     logger.info(f"Listing instances for provider: {provider}")
 
-    # ✅ 直接使用全局 credentials（已由 setup_app 初始化）
-    creds = credentials.get(provider)
-    service = InstanceService(provider=provider, credentials=creds)
+    service = InstanceService(provider)
     instances = service.list_instances()
 
     if not instances:
@@ -59,6 +53,83 @@ def list_instances(ctx: click.Context, provider: str):
 
     for inst in instances:
         click.echo(f"• {inst}")
+        
+@cli.command()
+@click.option("--provider", "-p", type=click.Choice(SUPPORTED_PROVIDERS), required=True)
+@click.option("--instance-type", "-t", required=True, help="实例类型，如: ecs.g6.large")
+@click.option("--image-id", "-i", required=True, help="镜像ID")
+@click.option("--host-name", "-n", required=True, help="主机名")
+@click.option("--zone-id", "-z", help="可用区ID（可选）")
+@click.option("--launch-template-id", help="启动模板ID")
+@click.option("--launch-template-version", default="1", help="启动模板版本")
+@click.pass_context
+def create_instance(ctx: click.Context, provider: str, instance_type: str, image_id: str, 
+                   host_name: str, launch_template_id: str, 
+                   launch_template_version: str):
+    """创建云服务器实例"""
+    app: ApplicationContext = ctx.obj["app"]
+    logger = app.logger
+
+    logger.info(f"Creating instance for provider: {provider}")
+    
+    # 构造请求对象
+    request = CreateInstanceRequest(
+        host_name=host_name,
+        instance_type=instance_type,
+        image_id=image_id,
+        launch_template_id=launch_template_id or "",
+        launch_template_version=launch_template_version,
+        data_disk=[]
+    )
+    
+    # 创建服务实例
+    service = InstanceService(provider)
+    
+    try:
+        response = service.create_instance(request)
+        if response.status_code == 200:
+            click.echo(click.style(f"✅ 实例创建成功!", fg="green"))
+            if response.instance_ids:
+                click.echo(f"实例ID: {', '.join(response.instance_ids)}")
+        else:
+            click.echo(click.style(f"❌ 实例创建失败: {response.message}", fg="red"))
+    except Exception as e:
+        click.echo(click.style(f"❌ 实例创建异常: {str(e)}", fg="red"))
+
+
+@cli.command()
+@click.option("--provider", "-p", type=click.Choice(SUPPORTED_PROVIDERS), required=True)
+@click.option("--instance-id", "-i", required=True, help="实例ID")
+@click.option("--zone-id", "-z", help="可用区ID（可选）")
+@click.confirmation_option(prompt='确定要删除该实例吗?')
+@click.pass_context
+def delete_instance(ctx: click.Context, provider: str, instance_id: str, zone_id: str):
+    """删除云服务器实例"""
+    app: ApplicationContext = ctx.obj["app"]
+    logger = app.logger
+
+    logger.info(f"Deleting instance {instance_id} for provider: {provider}")
+
+    
+    # 构造请求对象
+    request = DeleteInstanceRequest(
+        instance_id=instance_id,
+        zone_id=zone_id
+    )
+    
+    # 创建服务实例
+    service = InstanceService(provider)
+    
+    try:
+        response = service.delete_instance(request)
+        if response.status_code == 200:
+            click.echo(click.style(f"✅ 实例删除成功!", fg="green"))
+        elif response.status_code == 404:
+            click.echo(click.style(f"❌ 实例未找到: {response.message}", fg="yellow"))
+        else:
+            click.echo(click.style(f"❌ 实例删除失败: {response.message}", fg="red"))
+    except Exception as e:
+        click.echo(click.style(f"❌ 实例删除异常: {str(e)}", fg="red"))
         
 @cli.command(name="config")
 @click.option("--list", "list_config", is_flag=True, help="列出当前已配置的云服务提供商")
