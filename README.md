@@ -6,8 +6,6 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org)
-[![Build Status](https://img.shields.io/github/actions/workflow/main.yml?label=build)](https://github.com/yourname/cloudkit/actions)
-[![Code Quality](https://img.shields.io/sonar/quality_gate/your-project?server=https%3A%2F%2Fsonarcloud.io)](https://sonarcloud.io)
 
 ---
 
@@ -42,7 +40,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/yourname/cloudkit.git
+git clone https://gitee.com/liulei152/cloudkit
 cd cloudkit
 ```
 
@@ -176,11 +174,6 @@ uv run pytest
 
 ---
 
-## 📄 许可证
-
-本项目采用 LICENSE 开源协议。
-
----
 
 ## 🤝 贡献指南
 
@@ -199,7 +192,7 @@ uv run pytest
 ## 📞 联系我们
 
 - 📧 邮箱：mailto:your-email@example.com
-- 💬 GitHub Discussions：https://github.com/yourname/cloudkit/discussions
+- 💬 GitHub Discussions：https://gitee.com/liulei152/cloudkit/discussions
 - 🐦 Twitter/X：[@yourhandle]
 
 ---
