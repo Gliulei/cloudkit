@@ -24,7 +24,7 @@ class Client:
             access_key_id=aliyun_creds.get("access_key_id"),
             # 必填，请确保代码运行环境设置了环境变量 ALIBABA_CLOUD_ACCESS_KEY_SECRET。,
             access_key_secret=aliyun_creds.get("access_key_secret"),
-            region_id=aliyun_creds.get("region"),
+            region_id=aliyun_creds.get("region_id"),
             endpoint=aliyun_creds.get("endpoint") # Endpoint 请参考 https://api.aliyun.com/product/Ecs
         )
         

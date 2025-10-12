@@ -119,21 +119,16 @@ CloudKit 采用清晰的分层架构与模块化设计，确保可维护性与�
 
 ```
 src/
-├── core/               # 应用上下文、初始化逻辑、全局配置
-├── constants/          # 全局常量（厂商枚举、区域映射、密钥名等）
-├── models/             # 数据模型（Pydantic v2），用于请求/响应校验
-├── services/           # 云服务适配器实现（每厂商一个模块）
-│   ├── alibaba.py
-│   ├── tencent.py
-│   ├── huawei.py
-│   ├── aws.py
-│   └── gcp.py
-├── utils/              # 工具函数（日志、加密、掩码、环境变量读取）
-└── cli/                # CLI 入口（Click 框架驱动）
-    ├── __init__.py
-    ├── config.py
-    ├── instance.py
-    └── main.py
+├── api/              # API相关模块
+├── cli/              # 命令行接口模块
+├── constants/        # 常量定义
+├── core/             # 核心功能模块（应用、配置、凭证、日志等）
+├── models/           # 数据模型
+├── providers/        # 各大云服务提供商的实现
+├── services/         # 服务层
+├── strategies/       # 策略模式相关
+├── utils/            # 工具函数
+└── main.py          # 主入口文件
 ```
 
 ### 🧠 设计理念

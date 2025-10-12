@@ -2,6 +2,7 @@
 # owner: shenyi
 # src/cli/cli.py
 
+from urllib import request
 from src.constants import (
     PROVIDER_CREDENTIAL_META,
     SUPPORTED_PROVIDERS,
@@ -9,13 +10,19 @@ from src.constants import (
 )
 from src.utils.env import read_env_file, write_env_file
 from src.utils.mask import mask_secret
+from src.utils.decorators import async_command
 import click
 from pathlib import Path
 from src.core import setup_app, ApplicationContext
 import importlib.metadata
 from src import __version__
 import os
-from src.models.instance import CreateInstanceRequest, DeleteInstanceRequest
+from src.models.instance import (
+    CreateInstanceRequest,
+    DeleteInstanceRequest,
+    QueryInstanceRequest,
+)
+
 
 @click.group()
 @click.option(
@@ -24,42 +31,57 @@ from src.models.instance import CreateInstanceRequest, DeleteInstanceRequest
     default=None,
     help="指定 .env 文件路径（默认自动查找）",
 )
-@click.help_option('-h', '--help')  # ← 显式启用 -h
+@click.help_option("-h", "--help")  # ← 显式启用 -h
 @click.pass_context
 def cli(ctx, env_file: Path | None):
     """CloudKit CLI 工具 —— 多云资源管理命令行"""
     # ✅ 在 CLI 启动时初始化全局应用上下文
     app_ctx = setup_app(env_path=env_file)
-    
+
     # 将上下文存入 Click 的 ctx.obj
     ctx.ensure_object(dict)
     ctx.obj["app"] = app_ctx  # 类型安全，结构清晰
 
 
-
 @cli.command()
-@click.option("--provider", "-p", type=click.Choice(SUPPORTED_PROVIDERS), required=False, help="云厂商（可选，未设置时使用默认）")
+@click.option(
+    "--provider",
+    "-p",
+    type=click.Choice(SUPPORTED_PROVIDERS),
+    required=False,
+    help="云厂商（可选，未设置时使用默认）",
+)
 @click.pass_context
-def list_instances(ctx: click.Context, provider: str):
+@async_command
+async def list_instances(ctx: click.Context, provider: str):
     """列出指定云厂商的所有实例"""
     from src.services.instance import InstanceService
+
     app: ApplicationContext = ctx.obj["app"]
     logger = app.logger
 
     logger.info(f"Listing instances for provider: {provider}")
 
     service = InstanceService(provider)
-    instances = service.list_instances()
+    request = QueryInstanceRequest()
+    response = await service.list_instances(request=request)
 
-    if not instances:
+    if not response.instances:
         click.echo(click.style("No instances found.", fg="yellow"))
         return
 
-    for inst in instances:
+    for inst in response.instances:
         click.echo(f"• {inst}")
-        
+
+
 @cli.command()
-@click.option("--provider", "-p", type=click.Choice(SUPPORTED_PROVIDERS), required=False, help="云厂商（可选，未设置时使用默认）")
+@click.option(
+    "--provider",
+    "-p",
+    type=click.Choice(SUPPORTED_PROVIDERS),
+    required=False,
+    help="云厂商（可选，未设置时使用默认）",
+)
 @click.option("--instance-type", "-t", required=True, help="实例类型，如: ecs.g6.large")
 @click.option("--image-id", "-i", required=True, help="镜像ID")
 @click.option("--host-name", "-n", required=True, help="主机名")
@@ -67,16 +89,24 @@ def list_instances(ctx: click.Context, provider: str):
 @click.option("--launch-template-id", help="启动模板ID")
 @click.option("--launch-template-version", default="1", help="启动模板版本")
 @click.pass_context
-def create_instance(ctx: click.Context, provider: str, instance_type: str, image_id: str, 
-                   host_name: str, launch_template_id: str, 
-                   launch_template_version: str):
+@async_command
+async def create_instance(
+    ctx: click.Context,
+    provider: str,
+    instance_type: str,
+    image_id: str,
+    host_name: str,
+    launch_template_id: str,
+    launch_template_version: str,
+):
     """创建云服务器实例"""
     from src.services.instance import InstanceService
+
     app: ApplicationContext = ctx.obj["app"]
     logger = app.logger
 
     logger.info(f"Creating instance for provider: {provider}")
-    
+
     # 构造请求对象
     request = CreateInstanceRequest(
         host_name=host_name,
@@ -84,14 +114,14 @@ def create_instance(ctx: click.Context, provider: str, instance_type: str, image
         image_id=image_id,
         launch_template_id=launch_template_id or "",
         launch_template_version=launch_template_version,
-        data_disk=[]
+        data_disk=[],
     )
-    
+
     # 创建服务实例
     service = InstanceService(provider)
-    
+
     try:
-        response = service.create_instance(request)
+        response = await service.create_instance(request)
         if response.status_code == 200:
             click.echo(click.style(f"✅ 实例创建成功!", fg="green"))
             if response.instance_ids:
@@ -103,31 +133,37 @@ def create_instance(ctx: click.Context, provider: str, instance_type: str, image
 
 
 @cli.command()
-@click.option("--provider", "-p", type=click.Choice(SUPPORTED_PROVIDERS), required=False, help="云厂商（可选，未设置时使用默认）")
+@click.option(
+    "--provider",
+    "-p",
+    type=click.Choice(SUPPORTED_PROVIDERS),
+    required=False,
+    help="云厂商（可选，未设置时使用默认）",
+)
 @click.option("--instance-id", "-i", required=True, help="实例ID")
 @click.option("--zone-id", "-z", help="可用区ID（可选）")
-@click.confirmation_option(prompt='确定要删除该实例吗?')
+@click.confirmation_option(prompt="确定要删除该实例吗?")
 @click.pass_context
-def delete_instance(ctx: click.Context, provider: str, instance_id: str, zone_id: str):
+@async_command
+async def delete_instance(
+    ctx: click.Context, provider: str, instance_id: str, zone_id: str
+):
     """删除云服务器实例"""
     from src.services.instance import InstanceService
+
     app: ApplicationContext = ctx.obj["app"]
     logger = app.logger
 
     logger.info(f"Deleting instance {instance_id} for provider: {provider}")
 
-    
     # 构造请求对象
-    request = DeleteInstanceRequest(
-        instance_id=instance_id,
-        zone_id=zone_id
-    )
-    
+    request = DeleteInstanceRequest(instance_id=instance_id, zone_id=zone_id)
+
     # 创建服务实例
     service = InstanceService(provider)
-    
+
     try:
-        response = service.delete_instance(request)
+        response = await service.delete_instance(request)
         if response.status_code == 200:
             click.echo(click.style(f"✅ 实例删除成功!", fg="green"))
         elif response.status_code == 404:
@@ -136,13 +172,14 @@ def delete_instance(ctx: click.Context, provider: str, instance_id: str, zone_id
             click.echo(click.style(f"❌ 实例删除失败: {response.message}", fg="red"))
     except Exception as e:
         click.echo(click.style(f"❌ 实例删除异常: {str(e)}", fg="red"))
-        
+
+
 # =============================================================================
 # config 命令组
 # =============================================================================
 @click.group(
     help="配置云厂商凭据和默认设置",
-    invoke_without_command=True  # ← 关键：没有子命令时也执行本组函数
+    invoke_without_command=True,  # ← 关键：没有子命令时也执行本组函数
 )
 @click.pass_context
 def config_group(ctx):
@@ -219,7 +256,11 @@ def config_list(ctx: click.Context):
         key = meta.get("key") or meta.get("credentials_file")
         value = config.get(key)
         status = "✅" if value else "❌"
-        display = mask_secret(value, meta["mask_len"]) if value else f"(未设置 {meta['display_name']})"
+        display = (
+            mask_secret(value, meta["mask_len"])
+            if value
+            else f"(未设置 {meta['display_name']})"
+        )
         click.echo(f"  {status} {provider:<10} ({display})")
 
     # 显示默认厂商
@@ -238,7 +279,7 @@ def config_list(ctx: click.Context):
 def config_default_provider(ctx: click.Context, provider: str):
     """
     设置或查看默认云厂商。
-    
+
     示例：
         cloudkit config default-provider      # 查看当前默认
         cloudkit config default-provider aws  # 设置为 aws
@@ -266,7 +307,7 @@ def config_default_provider(ctx: click.Context, provider: str):
 
 # 将 config_group 挂载为 cli 的子命令
 cli.add_command(config_group)
-        
+
 
 @cli.command()
 def version():
@@ -279,7 +320,8 @@ def version():
         pkg_version = __version__
 
     click.echo(f"CloudKit CLI version: {pkg_version}")
-    
+
+
 # =============================================================================
 # 主入口
 # =============================================================================

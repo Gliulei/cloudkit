@@ -1,11 +1,7 @@
 # -*- coding: utf-8 -*-
 # owner: shenyi
 
-from tkinter import N
-from typing import Optional, List
 import asyncio
-
-# 修复导入问题
 from src.models.instance import (
     CreateInstanceRequest,
     DeleteInstanceRequest,
@@ -30,9 +26,9 @@ class InstanceService:
     """
     
     def __init__(self, provider: str = None):
-        self.logger = logger
-        self.config = config
-        provider_type = provider or config.get(DEFAULT_PROVIDER_ENV_KEY, 'aliyun')  # 默认使用阿里云
+        self.logger = logger()
+        self.config = config()
+        provider_type = provider or self.config.get(DEFAULT_PROVIDER_ENV_KEY, 'aliyun')  # 默认使用阿里云
         self.provider = get_provider(name=provider_type)
     
     async def create_instance(self, request: CreateInstanceRequest) -> CreateResponse:
