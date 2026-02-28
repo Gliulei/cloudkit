@@ -4,7 +4,6 @@
 
 > **统一管理阿里云、腾讯云、华为云、AWS、Google Cloud 的云服务器（ECS/CVM/EC2）**
 >
-> 🚀 告别多云异构操作复杂性，用一个 CLI 工具掌控所有云资源
 
 [English](./README.md) | **中文**
 
