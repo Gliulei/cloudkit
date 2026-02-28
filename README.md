@@ -1,20 +1,23 @@
+<div align="center">
+
 # 🌐 CloudKit — Unified Multi‑Cloud ECS Management CLI
 
 > **Manage ECS/CVM/EC2 instances across Alibaba Cloud, Tencent Cloud, Huawei Cloud, AWS, and Google Cloud from a single tool.**
 >
-> 🚀 Say goodbye to multi‑cloud complexity — use one CLI to control all your compute resources.
 
 **English** | [中文](./README_zh.md)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org)
 
+</div>
+
 ---
 
 ## 🌟 Overview
 
 **CloudKit** is a modern, modular, and highly extensible **multi‑cloud infrastructure management tool** built on Python 3.12+.  
-It provides a unified abstraction layer over different cloud vendor SDKs and exposes a consistent command‑line interface (CLI) for DevOps engineers, SREs, and cloud architects to **create, query, monitor, and destroy compute instances** across multiple clouds.
+It provides a unified abstraction layer over different cloud vendor SDKs and exposes a consistent command‑line interface (CLI) and api interfaces for DevOps engineers, SREs, and cloud architects to **create, query, monitor, and destroy compute instances** across multiple clouds.
 
 ### ✨ Key Benefits
 
@@ -189,8 +192,7 @@ Commit messages are recommended in the form: `<type>(<scope>): <description>`.
 
 ## 📞 Contact
 
-- 📧 Email: `your-email@example.com`
-- 💬 Gitee Discussions: `https://gitee.com/liulei152/cloudkit/discussions`
-- 🐦 Twitter/X: `@yourhandle`
+- **👤 联系人**：Shenyi
+- 📧 Email: `1245332635@qq.com`
 
 ---

@@ -16,7 +16,7 @@
 
 ## 🌟 项目简介
 
-**CloudKit** 是一个基于 Python 3.12+ 构建的现代化、模块化、高扩展性的**多云基础设施管理工具**。它通过统一的抽象层封装各大云服务商的 SDK 差异，为 DevOps 工程师、SRE 和云架构师提供一致的命令行接口（CLI），实现对云服务器实例的**跨平台创建、查询、监控与销毁**。
+**CloudKit** 是一个基于 Python 3.12+ 构建的现代化、模块化、高扩展性的**多云基础设施管理工具**。它通过统一的抽象层封装各大云服务商的 SDK 差异，为 DevOps 工程师、SRE 和云架构师提供一致的命令行接口（CLI）和api接口，实现对云服务器实例的**跨平台创建、查询、监控与销毁**。
 
 ### ✨ 核心价值
 
@@ -190,8 +190,7 @@ uv run pytest
 
 ## 📞 联系我们
 
-- 📧 邮箱：your-email@example.com
-- 💬 Gitee 讨论：https://gitee.com/liulei152/cloudkit/discussions
-- 🐦 Twitter/X：@yourhandle
+- **👤 联系人**：Shenyi
+- 📧 邮箱：`1245332635@qq.com`
 
 ---
